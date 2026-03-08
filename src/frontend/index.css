@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ─────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/assets/fonts/PlusJakartaSans.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Figtree';
+  src: url('/assets/fonts/Figtree.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── OKLCH Design Tokens ────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 1rem;
+
+    /* Core palette */
+    --background: 0.978 0.003 247;
+    --foreground: 0.145 0.02 255;
+    --card: 1 0 0;
+    --card-foreground: 0.145 0.02 255;
+    --popover: 1 0 0;
+    --popover-foreground: 0.145 0.02 255;
+
+    /* Primary = Blue #2563eb */
+    --primary: 0.546 0.217 263;
+    --primary-foreground: 1 0 0;
+
+    /* Secondary = soft blue-gray */
+    --secondary: 0.94 0.015 240;
+    --secondary-foreground: 0.35 0.03 255;
+
+    /* Muted */
+    --muted: 0.956 0.008 240;
+    --muted-foreground: 0.52 0.025 255;
+
+    /* Accent = light blue tint */
+    --accent: 0.94 0.03 255;
+    --accent-foreground: 0.546 0.217 263;
+
+    /* Destructive = Red */
+    --destructive: 0.577 0.245 27;
+    --destructive-foreground: 1 0 0;
+
+    /* Border / Input / Ring */
+    --border: 0.9 0.015 240;
+    --input: 0.9 0.015 240;
+    --ring: 0.546 0.217 263;
+
+    /* Finance semantic tokens */
+    --income: 0.527 0.154 150;
+    --income-bg: 0.95 0.05 150;
+    --expense: 0.577 0.245 27;
+    --expense-bg: 0.97 0.04 27;
+    --investment: 0.6 0.19 43;
+    --investment-bg: 0.97 0.04 60;
+    --insights: 0.488 0.243 264;
+    --insights-bg: 0.95 0.04 280;
+
+    /* Charts */
+    --chart-1: 0.546 0.217 263;
+    --chart-2: 0.527 0.154 150;
+    --chart-3: 0.577 0.245 27;
+    --chart-4: 0.6 0.19 43;
+    --chart-5: 0.488 0.243 264;
+
+    /* Sidebar */
+    --sidebar: 0.985 0.003 247;
+    --sidebar-foreground: 0.145 0.02 255;
+    --sidebar-primary: 0.546 0.217 263;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.94 0.015 240;
+    --sidebar-accent-foreground: 0.35 0.03 255;
+    --sidebar-border: 0.9 0.015 240;
+    --sidebar-ring: 0.546 0.217 263;
+
+    /* Safe area fallbacks */
+    --safe-area-top: env(safe-area-inset-top, 0px);
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-area-left: env(safe-area-inset-left, 0px);
+    --safe-area-right: env(safe-area-inset-right, 0px);
+  }
+
+  .dark {
+    --background: 0.12 0.02 255;
+    --foreground: 0.97 0.005 240;
+    --card: 0.17 0.025 255;
+    --card-foreground: 0.97 0.005 240;
+    --popover: 0.2 0.025 255;
+    --popover-foreground: 0.97 0.005 240;
+
+    --primary: 0.65 0.22 263;
+    --primary-foreground: 0.12 0.02 255;
+
+    --secondary: 0.22 0.03 255;
+    --secondary-foreground: 0.85 0.01 240;
+
+    --muted: 0.22 0.025 255;
+    --muted-foreground: 0.6 0.02 240;
+
+    --accent: 0.25 0.04 263;
+    --accent-foreground: 0.75 0.18 263;
+
+    --destructive: 0.65 0.22 27;
+    --destructive-foreground: 1 0 0;
+
+    --border: 1 0 0 / 10%;
+    --input: 1 0 0 / 15%;
+    --ring: 0.65 0.22 263;
+
+    --income: 0.65 0.15 150;
+    --income-bg: 0.18 0.04 150;
+    --expense: 0.65 0.22 27;
+    --expense-bg: 0.18 0.04 27;
+    --investment: 0.7 0.18 43;
+    --investment-bg: 0.18 0.04 60;
+    --insights: 0.65 0.22 264;
+    --insights-bg: 0.18 0.04 280;
+
+    --chart-1: 0.65 0.22 263;
+    --chart-2: 0.65 0.15 150;
+    --chart-3: 0.65 0.22 27;
+    --chart-4: 0.7 0.18 43;
+    --chart-5: 0.65 0.22 264;
+
+    --sidebar: 0.17 0.025 255;
+    --sidebar-foreground: 0.97 0.005 240;
+    --sidebar-primary: 0.65 0.22 263;
+    --sidebar-primary-foreground: 0.12 0.02 255;
+    --sidebar-accent: 0.22 0.03 255;
+    --sidebar-accent-foreground: 0.85 0.01 240;
+    --sidebar-border: 1 0 0 / 10%;
+    --sidebar-ring: 0.65 0.22 263;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+  }
+}
+
+/* ─── Utility Layer ──────────────────────────────────────── */
+@layer utilities {
+  .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .pl-safe { padding-left: env(safe-area-inset-left, 0px); }
+  .pr-safe { padding-right: env(safe-area-inset-right, 0px); }
+
+  .mt-safe { margin-top: env(safe-area-inset-top, 0px); }
+  .mb-safe { margin-bottom: env(safe-area-inset-bottom, 0px); }
+
+  .text-income { color: oklch(var(--income)); }
+  .text-expense { color: oklch(var(--expense)); }
+  .text-investment { color: oklch(var(--investment)); }
+  .text-insights { color: oklch(var(--insights)); }
+
+  .bg-income { background-color: oklch(var(--income-bg)); }
+  .bg-expense { background-color: oklch(var(--expense-bg)); }
+  .bg-investment { background-color: oklch(var(--investment-bg)); }
+  .bg-insights { background-color: oklch(var(--insights-bg)); }
+
+  .text-income-value { color: oklch(var(--income)); }
+  .text-expense-value { color: oklch(var(--expense)); }
+  .text-investment-value { color: oklch(var(--investment)); }
+
+  .card-finance {
+    @apply bg-card rounded-2xl shadow-sm border border-border;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  /* Bottom nav safe area */
+  .nav-bottom-padding {
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Slide up animation for modals */
+  .slide-up {
+    animation: slideUp 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* Fade in */
+  .fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
